@@ -18,7 +18,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // placeholders a host app (e.g. Claude Desktop) may inject via its env config.
 // This prevents the server from starting with blank REFRESH_TOKEN / REALM_ID
 // even when the host config has those keys set to "".
-dotenv.config({ path: path.join(__dirname, '..', '..', '.env'), override: true });
+//
+// QUICKBOOKS_ENV_FILE (FellowHire): when set, THIS file — not <root>/.env — is
+// both read here and rewritten by saveTokensToEnv() when Intuit rotates the
+// refresh token. It lets one read-only install serve many processes, each with
+// its own token file in a writable place (gantry runs the server once per
+// fellow from a root-owned /opt install and keeps the file in the fellow's data
+// directory). Unset, behaviour is exactly upstream's.
+const envFile = process.env.QUICKBOOKS_ENV_FILE
+  ? path.resolve(process.env.QUICKBOOKS_ENV_FILE)
+  : path.join(__dirname, '..', '..', '.env');
+dotenv.config({ path: envFile, override: true });
 
 // Register once at module level — registering inside startOAuthFlow() would
 // accumulate duplicate handlers on every OAuth call.
@@ -229,7 +239,7 @@ export class QuickbooksClient {
   }
 
   private saveTokensToEnv(): void {
-    const tokenPath = path.join(__dirname, '..', '..', '.env');
+    const tokenPath = envFile;
     const envContent = fs.existsSync(tokenPath) ? fs.readFileSync(tokenPath, 'utf-8') : '';
     const envLines = envContent.split('\n');
 

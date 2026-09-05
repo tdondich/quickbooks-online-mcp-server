@@ -498,3 +498,11 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 - Based on [Intuit's QuickBooks Online MCP Server](https://github.com/intuit/quickbooks-online-mcp-server)
 - Built with the [Model Context Protocol](https://modelcontextprotocol.io/)
+
+## FellowHire fork: `QUICKBOOKS_ENV_FILE`
+
+This fork adds one optional environment variable. When `QUICKBOOKS_ENV_FILE` is
+set, the server reads its configuration from that file (instead of `.env` at
+the install root) and writes rotated refresh tokens back to the same file. It
+exists so a single read-only install can serve several server processes, each
+with its own writable token file. Unset, the server behaves exactly as upstream.
