@@ -32,6 +32,10 @@ export const DISABLE_ENV = {
 export const PREFIX_CATEGORY_MAP: Record<string, CrudCategory> = {
   "create_": CRUD_CATEGORY.WRITE,
   "create-": CRUD_CATEGORY.WRITE,
+  // send_* emails a document to a customer: an outward, irreversible action,
+  // so it is gated with the other write tools by QUICKBOOKS_DISABLE_WRITE.
+  "send_":   CRUD_CATEGORY.WRITE,
+  "send-":   CRUD_CATEGORY.WRITE,
   "update_": CRUD_CATEGORY.UPDATE,
   "update-": CRUD_CATEGORY.UPDATE,
   "delete_": CRUD_CATEGORY.DELETE,

@@ -16,6 +16,7 @@ export const mockQuickBooksInstance = {
   // Invoice methods
   createInvoice: jest.fn(),
   getInvoice: jest.fn(),
+  sendInvoicePdf: jest.fn(),
   updateInvoice: jest.fn(),
   deleteInvoice: jest.fn(),
   findInvoices: jest.fn(),
@@ -26,6 +27,7 @@ export const mockQuickBooksInstance = {
   updateEstimate: jest.fn(),
   deleteEstimate: jest.fn(),
   findEstimates: jest.fn(),
+  sendEstimatePdf: jest.fn(),
 
   // Bill methods
   createBill: jest.fn(),

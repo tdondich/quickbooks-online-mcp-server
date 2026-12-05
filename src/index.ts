@@ -9,6 +9,8 @@ import { RegisterTool } from "./helpers/register-tool.js";
 import { ReadInvoiceTool } from "./tools/read-invoice.tool.js";
 import { SearchInvoicesTool } from "./tools/search-invoices.tool.js";
 import { UpdateInvoiceTool } from "./tools/update-invoice.tool.js";
+import { SendInvoiceTool } from "./tools/send-invoice.tool.js";
+import { SendEstimateTool } from "./tools/send-estimate.tool.js";
 import { CreateAccountTool } from "./tools/create-account.tool.js";
 import { UpdateAccountTool } from "./tools/update-account.tool.js";
 import { SearchAccountsTool } from "./tools/search-accounts.tool.js";
@@ -235,6 +237,10 @@ const main = async () => {
 
   // Add tool to update invoice
   RegisterTool(server, UpdateInvoiceTool);
+
+  // Email an invoice / estimate PDF to the customer (WRITE category)
+  RegisterTool(server, SendInvoiceTool);
+  RegisterTool(server, SendEstimateTool);
   RegisterTool(server, DeleteInvoiceTool);
 
   // Chart of accounts tools
